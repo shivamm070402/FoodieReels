@@ -1,0 +1,14 @@
+flowchart TD
+  OWNER[Restaurant Owner] --> API[Request Upload Session]
+  API --> CHECK[Ownership, quota and media policy checks]
+  CHECK --> SIGN[Short-lived pre-signed upload URL]
+  SIGN --> STORE[(Object Storage)]
+  OWNER -->|Direct upload| STORE
+  OWNER --> COMPLETE[Complete Upload API]
+  COMPLETE --> JOB[Queue processing job]
+  JOB --> VALIDATE[Validate and scan media]
+  VALIDATE --> TRANSCODE[Transcode variants]
+  TRANSCODE --> THUMB[Generate thumbnail]
+  THUMB --> META[(PostgreSQL metadata)]
+  META --> CDN[CDN delivery]
+  CDN --> FEED[Reels Feed]

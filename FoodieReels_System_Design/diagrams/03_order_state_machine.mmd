@@ -1,0 +1,18 @@
+stateDiagram-v2
+  [*] --> PENDING_PAYMENT
+  PENDING_PAYMENT --> PLACED: verified payment
+  PENDING_PAYMENT --> PAYMENT_FAILED: confirmed failure
+  PLACED --> ACCEPTED: restaurant accepts
+  PLACED --> REJECTED: restaurant rejects
+  ACCEPTED --> PREPARING
+  PREPARING --> READY_FOR_PICKUP
+  READY_FOR_PICKUP --> PICKED_UP
+  PICKED_UP --> OUT_FOR_DELIVERY
+  OUT_FOR_DELIVERY --> DELIVERED
+  PLACED --> CANCELLED: permitted cancellation
+  ACCEPTED --> CANCELLED: policy permits
+  REJECTED --> REFUND_PENDING
+  CANCELLED --> REFUND_PENDING: payment captured
+  REFUND_PENDING --> REFUNDED
+  DELIVERED --> [*]
+  REFUNDED --> [*]

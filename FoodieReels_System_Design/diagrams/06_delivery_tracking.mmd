@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant P as Partner App
+  participant API as FastAPI
+  participant R as Redis
+  participant WS as WebSocket
+  participant C as Customer App
+  P->>API: Location update (delivery ID, coordinates)
+  API->>API: Authenticate and verify assignment
+  API->>R: Store latest location with TTL
+  API->>WS: Publish authorized update
+  WS-->>C: Delivery location event
+  C->>API: REST fetch on reconnect
+  API-->>C: Current order and last known location

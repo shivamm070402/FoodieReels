@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant U as Customer
+  participant API as FastAPI
+  participant DB as PostgreSQL
+  participant PG as Payment Provider
+  U->>API: POST /orders + Idempotency-Key
+  API->>DB: Load cart/menu and validate
+  API->>DB: Transaction: create order + item snapshots + payment attempt
+  DB-->>API: Commit
+  API->>PG: Create provider payment order
+  PG-->>API: Provider order reference
+  API-->>U: Checkout details
+  U->>PG: Complete payment
+  PG->>API: Signed webhook
+  API->>API: Verify signature and deduplicate event
+  API->>DB: Transaction: mark payment paid and order placed
+  DB-->>API: Commit
+  API-->>PG: 2xx acknowledgement

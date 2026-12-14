@@ -1,0 +1,15 @@
+erDiagram
+  USERS ||--o{ ADDRESSES : has
+  USERS ||--o{ ORDERS : places
+  USERS ||--o{ REVIEWS : writes
+  USERS ||--o{ REEL_LIKES : likes
+  RESTAURANTS ||--o{ MENU_ITEMS : offers
+  RESTAURANTS ||--o{ REELS : publishes
+  RESTAURANTS ||--o{ ORDERS : receives
+  MENU_ITEMS ||--o{ ORDER_ITEMS : snapshot_source
+  ORDERS ||--|{ ORDER_ITEMS : contains
+  ORDERS ||--o{ PAYMENTS : has_attempts
+  ORDERS ||--o{ DELIVERIES : delivery_attempts
+  USERS ||--o{ DELIVERIES : partner
+  REELS ||--o{ REEL_LIKES : receives
+  ORDERS ||--o| REVIEWS : verified_review

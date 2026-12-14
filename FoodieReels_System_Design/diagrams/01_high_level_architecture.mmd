@@ -1,0 +1,30 @@
+flowchart TB
+  C[Customer Next.js App]
+  R[Restaurant Dashboard]
+  D[Delivery Partner UI]
+  A[Admin Dashboard]
+  C --> EDGE[HTTPS / Ingress]
+  R --> EDGE
+  D --> EDGE
+  A --> EDGE
+  EDGE --> API[FastAPI Modular Monolith]
+  API --> AUTH[Auth and RBAC]
+  API --> REST[Restaurant and Menu]
+  API --> REELS[Reels and Feed]
+  API --> CART[Cart and Orders]
+  API --> PAY[Payments]
+  API --> DEL[Delivery]
+  API --> REV[Reviews and Admin]
+  AUTH --> PG[(PostgreSQL)]
+  REST --> PG
+  REELS --> PG
+  CART --> PG
+  PAY --> PG
+  DEL --> PG
+  REV --> PG
+  API --> REDIS[(Redis)]
+  API --> OBJ[Object Storage]
+  OBJ --> CDN[CDN]
+  REDIS --> WORKER[Celery Workers]
+  API --> WS[WebSocket Gateway]
+  API --> PROVIDERS[Payment / Maps / Email]
